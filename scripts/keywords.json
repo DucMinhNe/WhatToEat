@@ -1,0 +1,344 @@
+{
+  "_comment": "Map dishId → keyword search trên Maps + city. Keyword tune để Maps trả quán chuyên môn.",
+  "mi-cay": {
+    "keyword": "mì cay 7 cấp độ",
+    "city": "HCM"
+  },
+  "mon-han": {
+    "keyword": "món Hàn Quốc",
+    "city": "HCM"
+  },
+  "sushi": {
+    "keyword": "sushi sashimi",
+    "city": "HCM"
+  },
+  "ga-ran": {
+    "keyword": "gà rán giòn",
+    "city": "HCM"
+  },
+  "xien-ban": {
+    "keyword": "xiên bẩn",
+    "city": "HCM"
+  },
+  "pho-bo": {
+    "keyword": "phở bò",
+    "city": "HCM"
+  },
+  "bun-cha": {
+    "keyword": "bún chả Hà Nội",
+    "city": "HCM"
+  },
+  "bun-bo-hue": {
+    "keyword": "bún bò Huế",
+    "city": "HCM"
+  },
+  "com-tam": {
+    "keyword": "cơm tấm sườn bì chả",
+    "city": "HCM"
+  },
+  "hu-tieu": {
+    "keyword": "hủ tiếu Nam Vang",
+    "city": "HCM"
+  },
+  "goi-cuon": {
+    "keyword": "gỏi cuốn tôm thịt",
+    "city": "HCM"
+  },
+  "com-ga": {
+    "keyword": "cơm gà Hải Nam",
+    "city": "HCM"
+  },
+  "mi-quang": {
+    "keyword": "mì Quảng",
+    "city": "HCM"
+  },
+  "banh-mi": {
+    "keyword": "bánh mì thịt",
+    "city": "HCM"
+  },
+  "banh-mi-bo-com": {
+    "keyword": "bánh mì bơ cốm",
+    "city": "HCM"
+  },
+  "banh-cuon": {
+    "keyword": "bánh cuốn Tây Sơn",
+    "city": "HCM"
+  },
+  "nem-nuong": {
+    "keyword": "nem nướng Nha Trang",
+    "city": "HCM"
+  },
+  "bo-ne": {
+    "keyword": "bò né bánh mì chảo",
+    "city": "HCM"
+  },
+  "pizza": {
+    "keyword": "pizza Ý",
+    "city": "HCM"
+  },
+  "mi-y": {
+    "keyword": "mì ý sốt bò",
+    "city": "HCM"
+  },
+  "burger": {
+    "keyword": "burger bò",
+    "city": "HCM"
+  },
+  "jollibee": {
+    "keyword": "Jollibee",
+    "city": "HCM"
+  },
+  "ramen": {
+    "keyword": "ramen Nhật",
+    "cities": [
+      "HCM",
+      "HN"
+    ]
+  },
+  "do-an-nhat": {
+    "keyword": "nhà hàng Nhật Bản",
+    "city": "HCM"
+  },
+  "mi-udon": {
+    "keyword": "yaki udon",
+    "city": "HCM"
+  },
+  "lau-ca": {
+    "keyword": "lẩu cá kèo",
+    "city": "HCM"
+  },
+  "oc": {
+    "keyword": "quán ốc Sài Gòn",
+    "city": "HCM"
+  },
+  "kho-muc": {
+    "keyword": "khô mực chiên bơ tỏi",
+    "city": "HCM"
+  },
+  "goi-sua": {
+    "keyword": "gỏi sứa",
+    "city": "HCM"
+  },
+  "pad-thai": {
+    "keyword": "món Thái",
+    "city": "HCM"
+  },
+  "dimsum": {
+    "keyword": "dimsum",
+    "city": "HCM"
+  },
+  "banh-dong-xu": {
+    "keyword": "bánh đồng xu",
+    "city": "HCM"
+  },
+  "mi-tron-kho": {
+    "keyword": "mì trộn khô",
+    "city": "HCM"
+  },
+  "tacos": {
+    "keyword": "tacos Mexico",
+    "city": "HCM"
+  },
+  "nem-chua-ran": {
+    "keyword": "nem chua rán phô mai",
+    "city": "HCM"
+  },
+  "khoai-chien-soi": {
+    "keyword": "khoai chiên sợi dài",
+    "city": "HCM"
+  },
+  "lap-xuong": {
+    "keyword": "lạp xưởng nướng đá",
+    "city": "HCM"
+  },
+  "banh-trang-nuong": {
+    "keyword": "bánh tráng nướng",
+    "city": "HCM"
+  },
+  "trung-cut-u-muoi-thao-moc": {
+    "keyword": "trứng cút ủ muối thảo mộc",
+    "city": "HCM"
+  },
+  "bingsu": {
+    "keyword": "bingsu Hàn Quốc",
+    "city": "HCM"
+  },
+  "dookki": {
+    "keyword": "Dookki",
+    "cities": [
+      "HCM",
+      "HN"
+    ]
+  },
+  "mi-tuong-den": {
+    "keyword": "mì tương đen Hàn Quốc",
+    "city": "HCM"
+  },
+  "khuc-bach-sau-rieng": {
+    "keyword": "khúc bạch sầu riêng",
+    "city": "HCM"
+  },
+  "lau-kho-qua-suon-chia": {
+    "keyword": "lẩu khổ qua rừng sườn chìa",
+    "city": "HCM"
+  },
+  "sushi-pop": {
+    "keyword": "sushi pop",
+    "city": "HN"
+  },
+  "banh-can": {
+    "keyword": "bánh căn Đà Lạt",
+    "city": "HCM"
+  },
+  "pho-cuon": {
+    "keyword": "phở cuốn Ngũ Xã",
+    "cities": [
+      "HCM",
+      "HN"
+    ]
+  },
+  "bun-ngan": {
+    "keyword": "bún ngan",
+    "cities": [
+      "HCM",
+      "HN"
+    ]
+  },
+  "com-rang-dua-bo": {
+    "keyword": "cơm rang dưa bò",
+    "cities": [
+      "HCM",
+      "HN"
+    ]
+  },
+  "banh-goi": {
+    "keyword": "bánh gối phố cổ",
+    "cities": [
+      "HCM",
+      "HN"
+    ]
+  },
+  "bun-thang": {
+    "keyword": "bún thang",
+    "cities": [
+      "HCM",
+      "HN"
+    ]
+  },
+  "cha-ca-la-vong": {
+    "keyword": "chả cá Lã Vọng",
+    "cities": [
+      "HCM",
+      "HN"
+    ]
+  },
+  "lau-ga-la-e": {
+    "keyword": "lẩu gà lá é",
+    "city": "HCM"
+  },
+  "banh-trang-tron": {
+    "keyword": "bánh tráng trộn",
+    "city": "HCM"
+  },
+  "bun-thit-nuong": {
+    "keyword": "bún thịt nướng",
+    "city": "HCM"
+  },
+  "sup-cua": {
+    "keyword": "súp cua",
+    "city": "HCM"
+  },
+  "banh-xeo-banh-khot": {
+    "keyword": "bánh xèo bánh khọt",
+    "city": "HCM"
+  },
+  "ga-nuong": {
+    "keyword": "gà nướng lu",
+    "city": "HCM"
+  },
+  "banh-tom-ho-tay": {
+    "keyword": "bánh tôm Hồ Tây",
+    "cities": [
+      "HCM",
+      "HN"
+    ]
+  },
+  "xoi": {
+    "keyword": "xôi xéo",
+    "city": "HCM"
+  },
+  "lau-tu-chon": {
+    "keyword": "lẩu tự chọn buffet",
+    "city": "HCM"
+  },
+  "banh-beo-bot-loc": {
+    "keyword": "bánh bèo bột lọc Huế",
+    "city": "HCM"
+  },
+  "bun-rieu": {
+    "keyword": "bún riêu cua",
+    "city": "HCM"
+  },
+  "banh-duc-nong": {
+    "keyword": "bánh đúc nóng",
+    "cities": [
+      "HCM",
+      "HN"
+    ]
+  },
+  "mien-tron": {
+    "keyword": "miến trộn",
+    "cities": [
+      "HCM",
+      "HN"
+    ]
+  },
+  "chao-long": {
+    "keyword": "cháo lòng",
+    "city": "HCM"
+  },
+  "ha-cao": {
+    "keyword": "há cảo",
+    "city": "HCM"
+  },
+  "bun-dau": {
+    "keyword": "bún đậu mắm tôm",
+    "city": "HCM"
+  },
+  "bun-mam": {
+    "keyword": "bún mắm miền Tây",
+    "city": "HCM"
+  },
+  "bo-la-lot": {
+    "keyword": "bò lá lốt",
+    "city": "HCM"
+  },
+  "donut": {
+    "keyword": "donut caramel",
+    "city": "HCM"
+  },
+  "muc-trung-cuon": {
+    "keyword": "mực trứng cuốn rau muống",
+    "cities": ["HCM", "HN"]
+  },
+  "lau-cu-lao": {
+    "keyword": "lẩu cù lao miền Tây",
+    "city": "HCM"
+  },
+  "malatang": {
+    "keyword": "malatang lẩu xiên cay",
+    "cities": ["HCM", "HN"]
+  },
+  "goi-ga-mang-cut": {
+    "keyword": "gỏi gà măng cụt",
+    "cities": ["HCM", "HN"]
+  },
+  "dau-hu-thui": {
+    "keyword": "đậu hũ thúi chiên",
+    "cities": ["HCM", "HN"]
+  },
+  "com-chay-cha-bong": {
+    "keyword": "cơm cháy chà bông",
+    "cities": ["HCM", "HN"]
+  }
+}

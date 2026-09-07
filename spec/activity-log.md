@@ -126,7 +126,7 @@ and SHALL NOT read the system clock directly.
 
 You are done when:
 
-- [ ] All four `[NEEDS CLARIFICATION]` items are resolved and written down below
+- [x] All four `[NEEDS CLARIFICATION]` items are resolved and written down below
 - [ ] Every requirement above has at least one test that references its `REQ-###`
 - [ ] Tests were seen failing before the code existed
 - [ ] Tests pass
@@ -141,7 +141,8 @@ You are done when:
 
 | ID | Decision | Why |
 | --- | --- | --- |
-| REQ-003 | | |
-| REQ-004 | | |
-| REQ-005 | | |
-| REQ-006 | | |
+| REQ-003 | When timestamps are identical, break ties using insertion order sequence in descending order (most recently appended first). | Guarantees deterministic, stable order across repeated queries without depending on system clock resolution. |
+| REQ-004 | Redact metadata values whose keys match sensitive names (`password`, `token`, `secret`, `credit_card`, `api_key`) or caller-supplied keys, replacing the value with `"[REDACTED]"`. Redaction is irreversible. | Prevents credential and PII leakage into memory/audit trails, while one-way transformation eliminates decryption attack vectors. |
+| REQ-005 | Time range queries are inclusive on both boundaries (`start <= timestamp <= end`). | Provides intuitive, predictable bounds for users querying point-in-time events or closed time intervals. |
+| REQ-006 | Return an empty collection (`[]`) rather than throwing an error or distinguishing unknown actors. | The log acts as an event ledger rather than an actor registry; querying an unknown actor is semantically equivalent to an actor with zero events. |
+
