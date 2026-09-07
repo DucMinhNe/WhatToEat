@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { MapPin, X } from "lucide-react";
+import { MapPin, X, Trophy } from "lucide-react";
 import type { UserLocation } from "@/lib/data/types";
 import WheelButton from "./WheelButton";
 import { useFavorites } from "@/lib/hooks/useFavorites";
@@ -10,6 +10,7 @@ interface HeaderProps {
   location: UserLocation | null;
   onChangeLocation: () => void;
   onOpenWheel: () => void;
+  onOpenVoting: () => void;
 }
 
 const NAV_LINKS = [
@@ -28,7 +29,7 @@ function locationLabel(loc: UserLocation): string {
   return "Đã có vị trí";
 }
 
-export default function Header({ location, onChangeLocation, onOpenWheel }: HeaderProps) {
+export default function Header({ location, onChangeLocation, onOpenWheel, onOpenVoting }: HeaderProps) {
   const { favorites } = useFavorites();
   return (
     <header className="sticky top-0 z-20 nav-glass">
@@ -59,6 +60,17 @@ export default function Header({ location, onChangeLocation, onOpenWheel }: Head
         </nav>
 
         <div className="flex items-center gap-2 shrink-0">
+          <button
+            type="button"
+            onClick={onOpenVoting}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-gradient-to-r from-blue-600 to-indigo-600 text-white text-xs font-semibold shadow-xs hover:shadow-md hover:scale-[1.02] active:scale-[0.98] transition-all"
+            title="Where Are We Eating? — Bầu chọn quán ăn nhóm (Borda Count)"
+          >
+            <Trophy size={14} className="text-yellow-300 shrink-0" />
+            <span className="hidden sm:inline">Bầu chọn nhóm</span>
+            <span className="sm:hidden">Vote</span>
+          </button>
+
           <WheelButton
             variant="header"
             count={favorites.length}

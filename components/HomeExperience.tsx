@@ -6,6 +6,7 @@ import SwipeDeck from "@/components/SwipeDeck";
 import DishDetail from "@/components/DishDetail";
 import WheelButton from "@/components/WheelButton";
 import WheelModal from "@/components/WheelModal";
+import TeamVotingModal from "@/components/TeamVotingModal";
 import { useDish } from "@/lib/hooks/useDish";
 import { useLocation } from "@/lib/hooks/useLocation";
 import { useFavorites } from "@/lib/hooks/useFavorites";
@@ -14,6 +15,7 @@ export default function HomeExperience() {
   const detailRef = useRef<HTMLElement | null>(null);
   const [highlightTick, setHighlightTick] = useState(0);
   const [isWheelOpen, setIsWheelOpen] = useState(false);
+  const [isVotingOpen, setIsVotingOpen] = useState(false);
   const { favorites } = useFavorites();
 
   const {
@@ -52,6 +54,7 @@ export default function HomeExperience() {
         location={location}
         onChangeLocation={clearLocation}
         onOpenWheel={() => setIsWheelOpen(true)}
+        onOpenVoting={() => setIsVotingOpen(true)}
       />
 
       <h1 className="sr-only">
@@ -101,6 +104,7 @@ export default function HomeExperience() {
         onClick={() => setIsWheelOpen(true)}
       />
       {isWheelOpen && <WheelModal onClose={() => setIsWheelOpen(false)} />}
+      {isVotingOpen && <TeamVotingModal onClose={() => setIsVotingOpen(false)} userLocation={location} />}
     </div>
   );
 }
