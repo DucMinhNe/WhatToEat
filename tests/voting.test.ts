@@ -59,3 +59,47 @@ test("test_VOTE_003_human_readable_explanation_produced", () => {
   assert.ok(result.explanation.length > 10, "Explanation should be informative");
   assert.match(result.explanation, /pho-bo/i);
 });
+
+test("test_VOTE_004_duplicate_dish_in_single_ballot_cannot_stuff_score", () => {
+  const engine = new VotingEngine();
+  const candidates = ["pho-bo", "com-tam", "bun-cha"];
+  const ballots: Ballot[] = [
+    { voter: "Mallory", rankedDishIds: ["pho-bo", "pho-bo", "pho-bo"] },
+    { voter: "Alice", rankedDishIds: ["com-tam", "bun-cha"] },
+    { voter: "Bob", rankedDishIds: ["com-tam", "bun-cha"] }
+  ];
+
+  const result = engine.computeWinner(ballots, candidates);
+  assert.equal(result.scores["pho-bo"], 3);
+  assert.equal(result.scores["com-tam"], 6);
+  assert.equal(result.winnerDishId, "com-tam");
+});
+
+test("test_VOTE_005_unknown_entries_do_not_shift_valid_ranks_or_first_place_votes", () => {
+  const engine = new VotingEngine();
+  const candidates = ["pho-bo", "com-tam"];
+  const ballots: Ballot[] = [
+    { voter: "Alice", rankedDishIds: ["dropped-dish", "com-tam", "pho-bo"] },
+    { voter: "Bob", rankedDishIds: ["pho-bo", "com-tam"] }
+  ];
+
+  const result = engine.computeWinner(ballots, candidates);
+  assert.equal(result.scores["com-tam"], 3);
+  assert.equal(result.scores["pho-bo"], 3);
+  assert.equal(result.firstPlaceVotes["com-tam"], 1);
+  assert.equal(result.firstPlaceVotes["pho-bo"], 1);
+});
+
+test("test_VOTE_006_duplicate_candidates_do_not_inflate_points_or_self_runner_up", () => {
+  const engine = new VotingEngine();
+  const candidates = ["pho-bo", "pho-bo", "com-tam"];
+  const ballots: Ballot[] = [
+    { voter: "Alice", rankedDishIds: ["pho-bo", "com-tam"] }
+  ];
+
+  const result = engine.computeWinner(ballots, candidates);
+  assert.equal(result.winnerDishId, "pho-bo");
+  assert.equal(result.scores["pho-bo"], 2);
+  assert.equal(result.scores["com-tam"], 1);
+  assert.match(result.explanation, /com-tam/);
+});

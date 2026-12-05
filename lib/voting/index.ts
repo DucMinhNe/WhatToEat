@@ -29,45 +29,54 @@ export class VotingEngine {
       };
     }
 
+    const uniqueCandidates = Array.from(new Set(candidates));
+
     if (!ballots || ballots.length === 0) {
       return {
-        winnerDishId: candidates[0],
-        scores: Object.fromEntries(candidates.map((c) => [c, 0])),
-        firstPlaceVotes: Object.fromEntries(candidates.map((c) => [c, 0])),
+        winnerDishId: uniqueCandidates[0],
+        scores: Object.fromEntries(uniqueCandidates.map((c) => [c, 0])),
+        firstPlaceVotes: Object.fromEntries(uniqueCandidates.map((c) => [c, 0])),
         explanation: "No ballots cast. Defaulted to first candidate."
       };
     }
 
-    const n = candidates.length;
+    const n = uniqueCandidates.length;
     const scores: Record<string, number> = {};
     const firstPlaceVotes: Record<string, number> = {};
 
-    for (const c of candidates) {
+    for (const c of uniqueCandidates) {
       scores[c] = 0;
       firstPlaceVotes[c] = 0;
     }
 
     for (const ballot of ballots) {
+      const seen = new Set<string>();
+      const validRanked: string[] = [];
+      for (const dishId of ballot.rankedDishIds) {
+        if (scores[dishId] !== undefined && !seen.has(dishId)) {
+          seen.add(dishId);
+          validRanked.push(dishId);
+        }
+      }
+
       if (this.activityLog) {
         this.activityLog.record(ballot.voter, "submit_ballot", {
-          rankedCount: ballot.rankedDishIds.length,
-          topChoice: ballot.rankedDishIds[0]
+          rankedCount: validRanked.length,
+          topChoice: validRanked[0]
         });
       }
 
-      ballot.rankedDishIds.forEach((dishId, rankIdx) => {
-        if (scores[dishId] !== undefined) {
-          const points = n - rankIdx;
-          scores[dishId] += points > 0 ? points : 0;
-          if (rankIdx === 0) {
-            firstPlaceVotes[dishId] += 1;
-          }
+      validRanked.forEach((dishId, rankIdx) => {
+        const points = n - rankIdx;
+        scores[dishId] += points > 0 ? points : 0;
+        if (rankIdx === 0) {
+          firstPlaceVotes[dishId] += 1;
         }
       });
     }
 
     // Sort candidates by score descending, then first-place votes descending
-    const ranked = [...candidates].sort((a, b) => {
+    const ranked = [...uniqueCandidates].sort((a, b) => {
       const diff = (scores[b] ?? 0) - (scores[a] ?? 0);
       if (diff !== 0) return diff;
       return (firstPlaceVotes[b] ?? 0) - (firstPlaceVotes[a] ?? 0);
