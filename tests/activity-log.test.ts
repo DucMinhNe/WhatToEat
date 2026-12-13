@@ -145,3 +145,75 @@ test("test_REQ_007_time_is_supplied_via_injected_clock", () => {
   assert.equal(entries.length, 1);
   assert.equal(entries[0].timestamp, 1700000000);
 });
+
+test("test_REQ_004_redact_sensitive_keys_inside_arrays_and_isolate_mutations", () => {
+  const clock = new TestClock(2000);
+  const log = new ActivityLog(clock);
+
+  const items = [
+    { label: "primary", token: "secret-tok-1" },
+    [{ password: "pw-2", dish: "pho-bo" }],
+  ];
+
+  log.record("grace", "sync_headers", { items });
+  // Mutating the caller's original array must not alter stored audit history
+  (items[0] as Record<string, unknown>).label = "tampered";
+
+  const results = log.queryByActor("grace");
+  assert.equal(results.length, 1);
+  const storedItems = results[0].metadata?.items as unknown[];
+  assert.deepEqual(storedItems, [
+    { label: "primary", token: "[REDACTED]" },
+    [{ password: "[REDACTED]", dish: "pho-bo" }],
+  ]);
+});
+
+test("test_REQ_004_redact_compound_sensitive_keys_without_false_positives", () => {
+  const clock = new TestClock(3000);
+  const log = new ActivityLog(clock);
+
+  log.record("heidi", "oauth_callback", {
+    access_token: "acc-123",
+    refreshToken: "ref-456",
+    userPassword: "pw-789",
+    client_secret: "sec-000",
+    "x-api-key": "key-abc",
+    creditCardNumber: "4111-1111",
+    cardPin: "9876",
+    topping: "hanh-phi",
+    shipping: "express",
+    spinCount: 3,
+  });
+
+  const meta = log.queryByActor("heidi")[0].metadata as Record<string, unknown>;
+  assert.equal(meta.access_token, "[REDACTED]");
+  assert.equal(meta.refreshToken, "[REDACTED]");
+  assert.equal(meta.userPassword, "[REDACTED]");
+  assert.equal(meta.client_secret, "[REDACTED]");
+  assert.equal(meta["x-api-key"], "[REDACTED]");
+  assert.equal(meta.creditCardNumber, "[REDACTED]");
+  assert.equal(meta.cardPin, "[REDACTED]");
+  assert.equal(meta.topping, "hanh-phi");
+  assert.equal(meta.shipping, "express");
+  assert.equal(meta.spinCount, 3);
+});
+
+test("test_REQ_004_preserve_dates_and_handle_circular_metadata", () => {
+  const clock = new TestClock(4000);
+  const log = new ActivityLog(clock);
+
+  const scheduledAt = new Date("2026-12-13T09:00:00.000Z");
+  const payload: Record<string, unknown> = {
+    scheduledAt,
+    api_key: "secret-key",
+  };
+  payload.self = payload;
+
+  assert.equal(log.record("ivan", "schedule_meal", payload), true);
+
+  const meta = log.queryByActor("ivan")[0].metadata as Record<string, unknown>;
+  assert.ok(meta.scheduledAt instanceof Date);
+  assert.equal((meta.scheduledAt as Date).toISOString(), "2026-12-13T09:00:00.000Z");
+  assert.equal(meta.api_key, "[REDACTED]");
+  assert.equal(meta.self, "[Circular]");
+});
