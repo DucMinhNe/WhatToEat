@@ -10,7 +10,34 @@ export interface Clock {
   now(): number;
 }
 
-const SENSITIVE_KEY_PATTERN = /^(password|token|secret|credit_card|api_key|pin|ssn|auth.*)$/i;
+const SENSITIVE_TOKENS = new Set([
+  "password",
+  "passwd",
+  "token",
+  "secret",
+  "pin",
+  "ssn",
+  "auth",
+  "authorization",
+  "authenticate",
+]);
+
+const SENSITIVE_PHRASE_PATTERN = /(?:^|_)(?:credit_card|api_key)(?:_|$)/;
+
+function isSensitiveKey(key: string): boolean {
+  const normalized = key
+    .replace(/([a-z0-9])([A-Z])/g, "$1_$2")
+    .replace(/[-\s.]+/g, "_")
+    .toLowerCase();
+
+  if (SENSITIVE_PHRASE_PATTERN.test(normalized)) {
+    return true;
+  }
+
+  return normalized
+    .split("_")
+    .some((part) => SENSITIVE_TOKENS.has(part));
+}
 
 export class ActivityLog {
   clock: Clock;
@@ -21,19 +48,46 @@ export class ActivityLog {
     this.clock = clock;
   }
 
-  private redactMetadata(metadata?: Record<string, unknown>): Record<string, unknown> | undefined {
-    if (!metadata || typeof metadata !== "object") return undefined;
-    const redacted: Record<string, unknown> = {};
-    for (const [key, value] of Object.entries(metadata)) {
-      if (SENSITIVE_KEY_PATTERN.test(key)) {
-        redacted[key] = "[REDACTED]";
-      } else if (value && typeof value === "object" && !Array.isArray(value)) {
-        redacted[key] = this.redactMetadata(value as Record<string, unknown>);
-      } else {
-        redacted[key] = value;
-      }
+  private redactValue(value: unknown, ancestors: WeakSet<object>): unknown {
+    if (value === null || typeof value !== "object") {
+      return value;
     }
-    return redacted;
+
+    if (value instanceof Date) {
+      return new Date(value.getTime());
+    }
+
+    if (value instanceof RegExp) {
+      return new RegExp(value.source, value.flags);
+    }
+
+    if (ancestors.has(value)) {
+      return "[Circular]";
+    }
+
+    ancestors.add(value);
+    try {
+      if (Array.isArray(value)) {
+        return value.map((item) => this.redactValue(item, ancestors));
+      }
+
+      const redacted: Record<string, unknown> = {};
+      for (const [key, entryValue] of Object.entries(value as Record<string, unknown>)) {
+        if (isSensitiveKey(key)) {
+          redacted[key] = "[REDACTED]";
+        } else {
+          redacted[key] = this.redactValue(entryValue, ancestors);
+        }
+      }
+      return redacted;
+    } finally {
+      ancestors.delete(value);
+    }
+  }
+
+  private redactMetadata(metadata?: Record<string, unknown>): Record<string, unknown> | undefined {
+    if (!metadata || typeof metadata !== "object" || Array.isArray(metadata)) return undefined;
+    return this.redactValue(metadata, new WeakSet<object>()) as Record<string, unknown>;
   }
 
   record(actor: string, action: string, metadata?: Record<string, unknown>): boolean {
